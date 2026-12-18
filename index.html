@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="조세특례제한법 제16조 기준 엔젤투자 소득공제·절세를 계산해 보는 무료 시뮬레이터. 투자 금액과 세율 구간으로 소득공제액, 예상 세금 절감액, 세후 실질 투자 원금, 손익분기 회수율을 바로 계산합니다." />
+  <title>엔젤투자 절세 계산기 — 소득공제·손익분기 시뮬레이터</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0b0e14" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🧾</span>
+        <div class="brand-text">
+          <span class="eyebrow">ANGEL TAX SIMULATOR</span>
+          <h1>엔젤투자 절세 계산기</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="gh-link" href="https://github.com/leedongx3-commits/angel-tax-web" target="_blank" rel="noopener" title="GitHub 저장소">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-eyebrow">조세특례제한법 제16조 · 벤처투자조합 출자 등에 대한 소득공제</p>
+      <h2 id="hero-title">엔젤투자, 세금은 얼마나 돌아올까요?</h2>
+      <p class="hero-sub">투자 금액과 세율 구간을 고르면 <b>소득공제액 · 예상 세금 절감액 · 손익분기 회수율</b>을 바로 계산합니다. 모든 계산은 이 브라우저 안에서만 이루어집니다.</p>
+      <div class="hero-pills">
+        <span class="pill">🔒 서버로 전송 없음</span>
+        <span class="pill">💸 무료 · 가입 없음</span>
+        <span class="pill">📱 모바일·PC 반응형</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- ===================== 입력 ===================== -->
+      <div class="col-input">
+        <!-- 1. 투자 금액 -->
+        <section class="panel" aria-labelledby="h-amount">
+          <div class="panel-head">
+            <h3 id="h-amount"><span class="step">1</span>투자 금액</h3>
+            <span class="badge">만 원 단위</span>
+          </div>
+          <div class="amount-display" aria-live="polite">
+            <output id="amount-big" for="amount-range amount-input">3,000</output><span class="amount-unit">만 원</span>
+          </div>
+          <label class="sr-only" for="amount-range">투자 금액 슬라이더</label>
+          <input class="range" type="range" id="amount-range" min="100" max="10000" step="100" value="3000" />
+          <div class="range-scale" aria-hidden="true"><span>100만</span><span>3,000만</span><span>5,000만</span><span>1억</span></div>
+          <div class="amount-row">
+            <label for="amount-input">직접 입력</label>
+            <div class="input-wrap">
+              <input type="number" id="amount-input" min="0" max="100000" step="100" value="3000" inputmode="numeric" />
+              <span>만 원</span>
+            </div>
+          </div>
+          <div class="preset-row" id="amount-presets" role="group" aria-label="빠른 금액 선택">
+            <button type="button" class="preset" data-amount="1000">1,000만</button>
+            <button type="button" class="preset is-active" data-amount="3000">3,000만</button>
+            <button type="button" class="preset" data-amount="5000">5,000만</button>
+            <button type="button" class="preset" data-amount="10000">1억</button>
+          </div>
+        </section>
+
+        <!-- 2. 투자 방식 -->
+        <section class="panel" aria-labelledby="h-method">
+          <div class="panel-head">
+            <h3 id="h-method"><span class="step">2</span>투자 방식</h3>
+            <span class="badge">조특법 제16조</span>
+          </div>
+          <div class="choice-grid" id="method-group" role="radiogroup" aria-labelledby="h-method">
+            <label class="choice">
+              <input type="radio" name="method" value="fund" checked />
+              <span class="choice-body">
+                <span class="choice-title">개인투자조합 출자</span>
+                <span class="choice-law">제16조①3호</span>
+                <span class="choice-desc">개인투자조합에 출자해 벤처기업등에 투자 · 구간 공제율</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="method" value="direct" />
+              <span class="choice-body">
+                <span class="choice-title">벤처기업 직접투자</span>
+                <span class="choice-law">제16조①4호</span>
+                <span class="choice-desc">벤처기업등 지분을 직접 취득 · 구간 공제율</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="method" value="crowd" />
+              <span class="choice-body">
+                <span class="choice-title">온라인소액투자중개</span>
+                <span class="choice-law">제16조①6호</span>
+                <span class="choice-desc">창업 후 7년 이내 중소기업 지분증권 투자 · 구간 공제율</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="method" value="vc" />
+              <span class="choice-body">
+                <span class="choice-title">벤처투자조합 등 출자</span>
+                <span class="choice-law">제16조①1·2·5호</span>
+                <span class="choice-desc">벤처투자조합·벤처기업투자신탁·창업벤처전문PEF · 10% 일괄</span>
+              </span>
+            </label>
+          </div>
+          <p class="hint" id="method-hint"></p>
+        </section>
+
+        <!-- 3. 과세표준 구간 -->
+        <section class="panel" aria-labelledby="h-bracket">
+          <div class="panel-head">
+            <h3 id="h-bracket"><span class="step">3</span>과세표준 구간</h3>
+            <span class="badge badge-strong" id="bracket-badge">한계세율 38.5%</span>
+          </div>
+          <div class="bracket-grid" id="bracket-group" role="radiogroup" aria-labelledby="h-bracket">
+            <button type="button" class="bracket" data-bracket="b1" role="radio" aria-checked="false"><span class="bracket-range">1,400만 원 이하</span><span class="bracket-rate">소득세 6% <b>· 6.6%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b2" role="radio" aria-checked="false"><span class="bracket-range">1,400~5,000만 원</span><span class="bracket-rate">소득세 15% <b>· 16.5%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b3" role="radio" aria-checked="false"><span class="bracket-range">5,000~8,800만 원</span><span class="bracket-rate">소득세 24% <b>· 26.4%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b4" role="radio" aria-checked="true"><span class="bracket-range">8,800만~1.5억</span><span class="bracket-rate">소득세 35% <b>· 38.5%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b5" role="radio" aria-checked="false"><span class="bracket-range">1.5억~3억</span><span class="bracket-rate">소득세 38% <b>· 41.8%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b6" role="radio" aria-checked="false"><span class="bracket-range">3억~5억</span><span class="bracket-rate">소득세 40% <b>· 44%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b7" role="radio" aria-checked="false"><span class="bracket-range">5억~10억</span><span class="bracket-rate">소득세 42% <b>· 46.2%</b></span></button>
+            <button type="button" class="bracket" data-bracket="b8" role="radio" aria-checked="false"><span class="bracket-range">10억 초과</span><span class="bracket-rate">소득세 45% <b>· 49.5%</b></span></button>
+          </div>
+          <p class="hint">굵은 숫자는 지방소득세 10%를 포함한 <b>실효 한계세율</b>(소득세율 × 1.1)입니다. 공제 1만 원당 절감되는 세금이 이 비율만큼 늘어납니다.</p>
+        </section>
+
+        <!-- 4. 종합소득금액 -->
+        <section class="panel" aria-labelledby="h-income">
+          <div class="panel-head">
+            <h3 id="h-income"><span class="step">4</span>종합소득금액</h3>
+            <span class="badge">공제 한도 50%</span>
+          </div>
+          <div class="amount-row">
+            <label for="income-input">연간 종합소득금액</label>
+            <div class="input-wrap">
+              <input type="number" id="income-input" min="0" max="1000000" step="100" value="12000" inputmode="numeric" />
+              <span>만 원</span>
+            </div>
+          </div>
+          <p class="hint">소득공제 한도 = 종합소득금액 × 50% → <b id="cap-text">6,000만 원</b> · 0을 넣으면 한도를 적용하지 않습니다.</p>
+        </section>
+      </div>
+
+      <!-- ===================== 결과 ===================== -->
+      <div class="col-result">
+        <section class="panel result-hero" aria-labelledby="h-saving" aria-live="polite">
+          <div class="result-hero-head">
+            <h3 id="h-saving">예상 세금 절감액</h3>
+            <span class="badge" id="effective-badge">실효 한계세율 38.5%</span>
+          </div>
+          <div class="result-big" id="saving-big">1,155만 원</div>
+          <p class="result-sub" id="saving-sub">소득공제 3,000만 원 × 38.5% (지방소득세 포함)</p>
+        </section>
+
+        <div class="stat-grid">
+          <article class="stat">
+            <span class="stat-label">소득공제 가능 금액</span>
+            <strong id="deduction">3,000만 원</strong>
+            <small id="deduction-note">한도 이내</small>
+          </article>
+          <article class="stat">
+            <span class="stat-label">세후 실질 투자 원금</span>
+            <strong id="net-cost">1,845만 원</strong>
+            <small>투자금 − 절세액</small>
+          </article>
+          <article class="stat">
+            <span class="stat-label">절세 방어율</span>
+            <strong id="defense-rate">38.5%</strong>
+            <small>절세액 ÷ 투자금</small>
+          </article>
+          <article class="stat stat-accent">
+            <span class="stat-label">손익분기 회수율</span>
+            <strong id="breakeven">61.5%</strong>
+            <small>원금의 이 비율만 회수해도 본전</small>
+          </article>
+        </div>
+
+        <section class="panel" aria-labelledby="h-breakdown">
+          <div class="panel-head">
+            <h3 id="h-breakdown">소득공제 계산 내역</h3>
+          </div>
+          <div id="breakdown" class="breakdown"></div>
+          <div id="cap-warning" class="inline-warning" hidden></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-compare">
+          <div class="panel-head">
+            <h3 id="h-compare">일반 투자 대비 손익분기 회수율</h3>
+          </div>
+          <div class="compare">
+            <div class="compare-row">
+              <span class="compare-label">일반 투자</span>
+              <div class="compare-track" role="img" aria-label="일반 투자 손익분기 회수율 100%"><span class="compare-bar bar-plain" style="width:100%"></span></div>
+              <span class="compare-val">100%</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">엔젤 투자</span>
+              <div class="compare-track" role="img" id="be-track" aria-label="엔젤 투자 손익분기 회수율"><span class="compare-bar bar-angel" id="be-bar" style="width:61.5%"></span></div>
+              <span class="compare-val" id="be-val">61.5%</span>
+            </div>
+          </div>
+          <p class="hint" id="be-explain" style="margin-top:12px">35% 구간(실효 38.5%)에서 100% 공제 시 투자금의 38.5%를 세금으로 돌려받습니다. 원금의 61.5%만 회수해도 본전입니다.</p>
+        </section>
+
+        <section class="panel notes" aria-labelledby="h-notes">
+          <div class="panel-head">
+            <h3 id="h-notes">유의사항 · 3년 의무 보유</h3>
+          </div>
+          <ul class="note-list">
+            <li><b>3년 의무 보유</b> — 출자일·투자일부터 3년이 지나기 전에 지분을 이전·회수하면 이미 공제받은 소득금액에 해당하는 세액을 추징합니다(사망 등 대통령령이 정한 사유는 예외).</li>
+            <li><b>이월 공제 없음</b> — 종합소득금액 50% 한도에 막혀 공제받지 못한 금액은 다음 과세연도로 이월되지 않습니다. 대신 투자한 해부터 <b>투자 후 2년이 되는 날이 속하는 과세연도</b>까지 1개 과세연도를 골라 공제 시기를 옮길 수 있습니다.</li>
+            <li><b>적용 기한</b> — 2028년 12월 31일까지 출자·투자한 금액에 적용됩니다(현행 조문 기준, 추후 개정 가능).</li>
+            <li><b>종합한도</b> — 제16조①3·4·6호 외의 출자(10% 공제)는 소득공제 종합한도(2,500만 원) 대상입니다.</li>
+            <li>실제 공제 가능 소득과 과세표준은 개인의 소득·공제 항목에 따라 달라집니다. 이 화면은 참고용이며 투자 권유나 세무 자문이 아닙니다.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-meta">근거 · <a href="https://www.law.go.kr/" target="_blank" rel="noopener">조세특례제한법 제16조</a>(벤처투자조합 출자 등에 대한 소득공제), 소득세법 제55조(소득세율), 지방세법(지방소득세 10%) · 2026년 현행 조문 기준</p>
+    <p class="footer-sub">모든 계산은 브라우저에서만 이루어지며 입력값은 어디에도 저장·전송되지 않습니다. · <a href="https://github.com/leedongx3-commits/angel-tax-web" target="_blank" rel="noopener">GitHub 소스</a> · 서버비 0원 (GitHub Pages)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
